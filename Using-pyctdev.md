@@ -2,6 +2,8 @@
 
 It's not quite ready for humans.
 
+pyctdev overview: https://github.com/pyviz/pyctdev
+
 
 ## Getting pyctdev
 
