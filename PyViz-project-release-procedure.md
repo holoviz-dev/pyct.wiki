@@ -4,6 +4,8 @@ TODO: combine with the various similar procedures we've had around the place
 
 TODO: flesh out the steps
 
+# pyviz
+
 Push dev tags (`vX.Y.ZaN`) to get packages on pyviz/label/dev until there's a satisfactory package.
 
 Packages are tested automatically, but only by unit tests and running a limited set of the notebooks. Additionally, the uploaded packages are not yet tested on other platforms (even if the regular tests are run on other platforms; https://github.com/pyviz/pyct/issues/7).
@@ -41,9 +43,16 @@ Things to try:
   * Open and inspect the packages from https://test.pypi.org/project/datashader/ and https://anaconda.org/pyviz/datashader
 
 
-
-
-
 ## What can go wrong between dev tag and release tag?
 
 The dev packages are built and tested using pyviz/label/dev. That means they get other pyviz/label/dev packages. The release packages are built and tested using pyviz. That means they get other pyviz packages (not dev). So you can imagine a dev package being fine, but a release package failing, because of dependendencies.
+
+# conda-forge
+
+Once a release tag has been pushed, mature projects probably won't have to do anything for conda-forge. A PR will be opened automatically by conda-forge, and the package will be built, tested (but see https://github.com/pyviz/pyct/issues/25). Someone merge the PR to make it available.
+
+Fast changing projects or those with tricky/many dependencies will likely need to update the c-f recipe. To do this, take the recipe from the pyviz package (not the templated version in the repository, but the rendered recipe in the package), and use it as reference for updating dependencies/pins etc.
+
+# defaults
+
+Once on c-f, ? file issue for defaults to update their fork of c-f ?
