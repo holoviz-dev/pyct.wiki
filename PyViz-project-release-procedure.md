@@ -4,9 +4,15 @@ TODO: combine with the various similar procedures we've had around the place
 
 TODO: flesh out the steps
 
+TODO: completely draft
+
 # pyviz
 
-Push dev tags (`vX.Y.ZaN`) to get packages on pyviz/label/dev until there's a satisfactory package.
+Push dev tags (`vX.Y.ZaN`) to get packages on pyviz/label/dev until there's a satisfactory package. Or, if project is not on travis/you don't want to wait, you can build and test the package build locally, e.g. 
+
+```
+$ doit package_build -c pyviz/label/dev --test-python=py36 --test-group=unit
+```
 
 Packages are tested automatically, but only by unit tests and running a limited set of the notebooks. Additionally, the uploaded packages are not yet tested on other platforms (even if the regular tests are run on other platforms; https://github.com/pyviz/pyct/issues/7).
 
@@ -46,6 +52,12 @@ Things to try:
 ## What can go wrong between dev tag and release tag?
 
 The dev packages are built and tested using pyviz/label/dev. That means they get other pyviz/label/dev packages. The release packages are built and tested using pyviz. That means they get other pyviz packages (not dev). So you can imagine a dev package being fine, but a release package failing, because of dependencies.
+
+Again, you can try locally if you prefer, e.g.
+
+```
+$ doit package_build --recipe=core -c pyviz --test-python=py27 --test-group=unit && doit package_build --recipe=recommended -c pyviz --test-python=py36 --test-group=examples
+```
 
 # conda-forge
 
