@@ -8,7 +8,14 @@ TODO: completely draft
 
 # pyviz
 
-Push dev tags (`vX.Y.ZaN`) to get packages on pyviz/label/dev until there's a satisfactory package. Or, if project is not on travis/you don't want to wait, you can build and test the package build locally, e.g. 
+Push dev tags:
+
+```bash
+$ git tag -a vX.Y.ZaN
+$ git push --tags
+```
+
+to get packages on pyviz/label/dev until there's a satisfactory package. Or, if project is not on travis/you don't want to wait, you can build and test the package build locally, e.g. 
 
 Starting with a empty conda env and on a **branch where all changes are committed**:
 ```
