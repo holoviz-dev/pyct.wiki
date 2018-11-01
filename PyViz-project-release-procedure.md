@@ -10,8 +10,17 @@ TODO: completely draft
 
 Push dev tags (`vX.Y.ZaN`) to get packages on pyviz/label/dev until there's a satisfactory package. Or, if project is not on travis/you don't want to wait, you can build and test the package build locally, e.g. 
 
+Starting with a empty conda env and on a **branch where all changes are committed**:
 ```
-$ doit package_build -c pyviz/label/dev --test-python=py36 --test-group=unit
+# install pyctdev
+$ conda install -c pyviz pyctdev && doit ecosystem=conda ecosystem_setup
+
+# build pyct-core and run the 'build_examples' tests (defined in tox.ini) with python 3.6 
+$ doit ecosystem=conda package_build --recipe=core --test-python=py36 --test-group=build_examples -c pyviz
+ 
+# build pyct and run the 'cmd_examples' tests (defined in tox.ini) with python 2.7 
+$ doit ecosystem=conda package_build --test-python=py27 --test-group=cmd_examples -c pyviz
+
 ```
 
 Packages are tested automatically, but only by unit tests and running a limited set of the notebooks. Additionally, the uploaded packages are not yet tested on other platforms (even if the regular tests are run on other platforms; https://github.com/pyviz/pyct/issues/7).
